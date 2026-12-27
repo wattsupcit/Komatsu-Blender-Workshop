@@ -67,8 +67,8 @@ def cap(d):
     d.polygon([(90,235),(370,130),(660,215),(380,325)],fill=(30,26,38,255),outline=(110,100,130,255),width=10)
     d.line([(375,225),(610,250),(620,400)],fill=(236,186,60,255),width=12); d.ellipse([598,385,645,455],fill=(236,186,60,255),outline=INK,width=6)
 # ---- faces: cover eyes/mouth with the shading of row 388, then draw
-def wipe(im, boxes):
-    row=im.crop((0,392,740,393)).resize((740,200))
+def wipe(im, boxes, y=392):
+    row=im.crop((0,y,740,y+1)).resize((740,200))
     for b in boxes:
         m=Image.new('L',(740,200),0); ImageDraw.Draw(m).rounded_rectangle([b[0],b[1]-390,b[2],b[3]-390],20,fill=255)
         im.paste(row,(0,390),m.filter(ImageFilter.GaussianBlur(3)))
@@ -78,7 +78,7 @@ def face(im, kind, glasses):
     if glasses:
         d=ImageDraw.Draw(im)
         for x,y in eyes: d.ellipse([x-30,y-30,x+30,y+30],fill=(250,247,246,255))
-        wipe(im,[(282,492,475,578)])
+        wipe(im,[(282,492,475,578)],606)
     else: wipe(im,[(255,402,490,480),(282,492,475,578)])
     d=ImageDraw.Draw(im)
     # worried brows (inner ends raised)

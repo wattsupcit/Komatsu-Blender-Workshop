@@ -10,10 +10,10 @@ HERE=os.path.dirname(os.path.abspath(__file__)); rig.ROOT=os.path.join(HERE,'art
 
 # camera (x, distance, height, subject_y)
 MK=(.0,10,1.45); LOLA0=(.65,7.6,1.65); CAN=(2.6,4.4,1.35)
-PAIR=(12.85,10,1.5); MATES=(10.15,9.6,1.55); JUN=(12.2,5.0,1.95); LOLA=(13.5,5.0,1.95)
-ROOM=(23.7,10.2,1.6); POLO=(24.65,5.4,1.35)
-GW=(36.4,12.6,1.85); GJ=(37.7,4.0,2.5,4.0); GL=(35.4,9,1.55); GLC=(35.4,6,1.7); GT=(38.4,1.2,2.85,4.0)
-SM=(35.15,3.6,.6); END=(35.55,4.5,.6)
+PAIR=(12.95,10,1.5); MATES=(10.15,9.6,1.55); JUN=(12.2,5.0,1.95); LOLA=(13.65,5.0,1.95)
+ROOM=(23.7,10.2,1.6); POLO=(24.2,8.2,1.45)
+GW=(36.7,12.8,1.85); GJ=(38.2,4.0,2.5,4.0); GL=(35.4,9,1.55); GLC=(35.4,6,1.7); GT=(38.2,1.2,2.85,4.0)
+SM=(35.25,3.8,.7); END=(35.55,5.8,.9)
 def mv(land,to,n=30,via=None): return (land-n,land,to,via)
 MOVES=[mv(alas,LOLA0,34), mv(barya+24,CAN,40), mv(hapon,PAIR,50), mv(tawa,MATES,26), mv(tingin,PAIR,28),
  mv(hindi,JUN,18), mv(ngiti,LOLA,28), mv(gabi,ROOM,46), mv(plantsa,POLO,30), mv(grad,GW,48),
@@ -31,7 +31,7 @@ def setup():
       klara=ch('klara','klara',9.65,.1,3.0), kiko=ch('kiko','kiko',10.7,0,3.1),
       jun1=ch('jun','jun1',12.2), lola1=ch('lola','lola1',13.5,H=3.0),
       lola2=ch('lola','lola2',23.65,H=3.0),
-      grad=ch('jungrad','grad',37.7,4.0,3.15), lola3=ch('lola','lola3',35.4,H=3.0))
+      grad=ch('jungrad','grad',38.2,4.0,3.15), lola3=ch('lola','lola3',35.4,H=3.0))
     c=CH
     c['jun0'].face(0,'smug').face(alas,'deadpan')
     c['lola0'].face(0,'happy').face(tinda,'deadpan').face(barya,'happy').blink(alas+40).arms(tinda,'point').arms(barya,'hang')
@@ -52,7 +52,6 @@ def u(f,a,b): return max(0,min(1,(f-a)/(b-a)))
 def pose(f):
     c=CH; c['grad'].facing=-1 if f>=tawag+30 else 1
     for i,x in enumerate(c.values()): x.pose(f); life.liven(x,f,i)
-    for o,_ in c['grad'].body and []: pass
     lift=.9
     g=c['grad']
     for o in [o for d in (g.legs,g.arm,g.head) for o,_ in d.values()]+[g.body[0]]+[o for o,_ in g.cycle]: o.location.z+=lift
@@ -73,10 +72,10 @@ def pose(f):
     else: moods.apply('night','day',.3+.7*u(x,30,34))
     if f>=samp-20: moods.apply('day','gold',u(f,samp-20,tsin)*.8)
     lx=c['lola1'].body[0].location.x
-    P['tub'].location=(lx+.5,-.15,1.05+.02*math.sin(f*.5) )
-    P['lei'].location=(35.95,-.2,1.15) if not gone else (35.1,-.1,.07)
+    P['tub'].location=(lx+.4,-.15,1.05+.02*math.sin(f*.5) )
+    P['lei'].location=(35.95,-.2,1.15) if not gone else (35.25,-.1,.07)
     P['lei'].rotation_euler=(0,0,0) if not gone else (math.radians(-68),0,math.radians(20))
-    P['slip'].location=(36.0,-.1,.06); P['slip'].rotation_euler=(math.radians(8),0,math.radians(-25))
+    P['slip'].location=(35.85,-.1,.06); P['slip'].rotation_euler=(math.radians(8),0,math.radians(-25))
     for o in [P['slip']]+list(P['slip'].children): o.hide_render=not gone
     k=math.sin(f*.11)*.28 if f>=plantsa else 0
     P['iron'].location=(24.7+k,-.12,1.05)
