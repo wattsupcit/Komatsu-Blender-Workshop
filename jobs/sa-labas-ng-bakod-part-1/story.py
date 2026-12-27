@@ -5,6 +5,7 @@ import sets, rig, life, look, moods, glide
 from toon import S
 import set as place
 from phrases import TOTAL, F
+TOTAL = 1667
 HERE=os.path.dirname(os.path.abspath(__file__)); rig.ROOT=os.path.join(HERE,'art','chars')
 (hook,alas,tinda,barya,toga,hapon,tawa,lolamo,tingin,hindi,ngiti,opo,tindera,gabi,plantsa,grad,huwag,pumunta,bakod,tawag,samp,tsin)=F
 
