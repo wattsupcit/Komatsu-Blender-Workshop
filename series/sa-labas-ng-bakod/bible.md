@@ -6,3 +6,8 @@ Jun: ~21, student then graduate, neat black hair, white school polo, later black
 Two classmates: school uniforms, teasing.
 Props: tin can with coins, banyera of fish, flat iron and polo, sampaguita garland, one rubber slipper.
 Poll: A) Jun looks for Lola still in toga. B) Jun goes home and opens the old tin can. C) A classmate admits what they saw at the fence.
+
+## Part 1 done (2026-12-29). Poll choices for Part 2
+A: Hinanap ni Jun si Lola, suot pa ang toga
+B: Umuwi si Jun at binuksan ang lumang lata
+C: Isang kaklase ang umamin kung ano ang nakita niya sa bakod
